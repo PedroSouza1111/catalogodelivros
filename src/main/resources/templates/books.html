@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html data-theme="dark" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Catálogo de Livros</title>
+</head>
+
+<body class="p-8">
+
+    <main class="container mx-auto max-w-4xl">
+        <h1 class="text-4xl font-bold mb-6">📚 Catálogo de Livros</h1>
+
+        <a th:href="@{/books/new}" class="btn btn-primary mb-4">Adicionar Novo Livro</a>
+
+        <div class="overflow-x-auto">
+            <table class="table w-full">
+                <thead>
+                    <tr>
+                        <th>Título</th>
+                        <th>Autor</th>
+                        <th>ISBN</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${#lists.isEmpty(books)}">
+                        <td colspan="3" class="text-center">Nenhum livro cadastrado.</td>
+                    </tr>
+                    <tr th:each="book : ${books}" class="hover">
+                        <td th:text="${book.title}"></td>
+                        <td th:text="${book.author}"></td>
+                        <td th:text="${book.isbn}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+</body>
+
+</html>

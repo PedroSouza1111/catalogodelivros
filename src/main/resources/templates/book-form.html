@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html data-theme="dark" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Adicionar Livro</title>
+</head>
+
+<body class="p-8">
+
+    <main class="container mx-auto max-w-lg">
+        <div class="card bg-base-200 shadow-xl">
+            <div class="card-body">
+                <h1 class="card-title text-2xl mb-4">Adicionar Novo Livro</h1>
+
+                <form th:action="@{/books}" th:object="${book}" method="post">
+
+                    <div class="form-control w-full mb-4">
+                        <label class="label">
+                            <span class="label-text">Título</span>
+                        </label>
+                        <input type="text" th:field="*{title}" placeholder="Digite o título"
+                            class="input input-bordered w-full" />
+                    </div>
+
+                    <div class="form-control w-full mb-4">
+                        <label class="label">
+                            <span class="label-text">Autor</span>
+                        </label>
+                        <input type="text" th:field="*{author}" placeholder="Digite o autor"
+                            class="input input-bordered w-full" />
+                    </div>
+
+                    <div class="form-control w-full mb-4">
+                        <label class="label">
+                            <span class="label-text">ISBN</span>
+                        </label>
+                        <input type="text" th:field="*{isbn}" placeholder="Digite o ISBN"
+                            class="input input-bordered w-full" />
+                    </div>
+
+                    <div class="card-actions justify-end mt-6">
+                        <a th:href="@{/books}" class="btn btn-ghost">Cancelar</a>
+                        <button type="submit" class="btn btn-primary">Salvar</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </main>
+
+</body>
+
+</html>
